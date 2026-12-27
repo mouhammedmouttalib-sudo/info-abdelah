@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>INFO ABDELAH </title>
+ 
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+   
+        
+}
+
+header {
+    background: #151a29;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #00e5ff;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+button {
+    background: #00e5ff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #00ff9d;
+}
+
+.hero {
+    text-align: center;
+    padding: 70px 20px;
+    background: linear-gradient(
+        135deg,
+        #11182a,
+        #25134d
+    );
+}
+
+h1 {
+    font-size: 42px;
+    color: #00e5ff;
+}
+
+.search-zone {
+    text-align: center;
+    padding: 25px;
+}
+
+input {
+    padding: 15px;
+    width: 70%;
+    max-width: 450px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    padding: 25px;
+}
+
+.card {
+    background: #1a2032;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #343c55;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #00e5ff;
+}
+
+.pc-icon {
+    font-size: 85px;
+}
+
+.price {
+    color: #00ff9d;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.cart {
+    margin: 25px;
+    padding: 25px;
+    background: #1a2032;
+    border-radius: 15px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #444;
+}
+
+.remove {
+    background: #ff4757;
+    color: white;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+}
+.phone-image {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    background: #252b3b;
+    border-radius: 15px;
+    padding: 10px;
+}
+
+.phone-section {
+    padding: 40px 20px;
+    background: #101b2e;
+    color: white;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+<div class="brand-title">
+    📱 INFO ABDELAH
+</div>
+<header>
+
+<div class="logo">📱 INFO ABDELAH</div>
+    
+
+
+<button onclick="openCart()">
+    🛒 Panier (<span id="count">0</span>)
+</button>
+
+</header>
+
+<section class="hero">
+
+<h1>LES PC GAMER DE MOD MTB</h1>
+
+<p>Le meilleur univers du Gaming</p>
+
+<p>PC Gamer • Accessoires • RGB</p>
+
+<button onclick="showProducts()">
+    Découvrir les produits
+</button>
+
+</section>
+
+<div class="search-zone">
+
+<input
+    type="text"
+    id="search"
+    placeholder="Rechercher un produit..."
+    oninput="displayProducts()"
+>
+
+</div>
+
+<section id="products" class="products">
+</section>
+
+<section id="cart" class="cart">
+
+<h2>🛒 Mon panier</h2>
+
+<div id="cartItems"></div>
+
+<h2 id="total">Total : 0 DH</h2>
+
+<button onclick="order()">
+    Commander
+</button>
+
+<button class="remove" onclick="clearCart()">
+    Vider le panier
+</button>
+
+</section>
+
+<footer>
+
+© 2026 LES PC GAMER DE MOD MTB
+
+</footer>
+
+<script>
+
+const products = [
+
+{
+    name: "PC Gamer Starter",
+    price: 5999,
+    icon: "🖥️",
+    description: "PC gaming pour débutants"
+},
+
+{
+    name: "PC Gamer Pro",
+    price: 8999,
+    icon: "🖥️",
+    description: "Performance gaming avancée"
+},
+
+{
+    name: "PC Gamer Ultra",
+    price: 12999,
+    icon: "🖥️",
+    description: "Setup gaming haut de gamme"
+},
+
+{
+    name: "Clavier RGB",
+    price: 299,
+    icon: "⌨️",
+    description: "Clavier lumineux gaming"
+},
+
+{
+    name: "Souris Gaming",
+    price: 199,
+    icon: "🖱️",
+    description: "Souris gaming ergonomique"
+},
+
+{
+    name: "Casque Gaming",
+    price: 399,
+    icon: "🎧",
+    description: "Casque audio avec micro"
+},
+
+{
+    name: "Écran Gaming",
+    price: 2499,
+    icon: "🖥️",
+    description: "Moniteur gaming"
+},
+
+{
+    name: "Carte Graphique",
+    price: 4999,
+    icon: "🎮",
+    description: "Composant graphique"
+}
+
+];
+
+let cart = [];
+
+function displayProducts() {
+
+    const container =
+        document.getElementById("products");
+
+    const search =
+        document.getElementById("search")
+        .value.toLowerCase();
+
+    container.innerHTML = "";
+
+    products.forEach((product, index) => {
+
+        if (
+            product.name.toLowerCase()
+            .includes(search)
+        ) {
+
+            container.innerHTML += `
+                <div class="card">
+
+                    <div class="pc-icon">
+                        ${product.icon}
+                    </div>
+
+                    <h2>${product.name}</h2>
+
+                    <p>${product.description}</p>
+
+                    <p class="price">
+                        ${product.price} DH
+                    </p>
+
+                    <button onclick="addToCart(${index})">
+                        Ajouter au panier
+                    </button>
+
+                </div>
+            `;
+
+        }
+
+    });
+
+}
+
+function addToCart(index) {
+
+    cart.push(products[index]);
+
+    updateCart();
+
+}
+
+function updateCart() {
+
+    const container =
+        document.getElementById("cartItems");
+
+    container.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach((product, index) => {
+
+        total += product.price;
+
+        container.innerHTML += `
+            <div class="cart-item">
+
+                ${product.name}
+                - ${product.price} DH
+
+                <button
+                    class="remove"
+                    onclick="removeItem(${index})">
+
+                    X
+
+                </button>
+
+            </div>
+        `;
+
+    });
+
+    document.getElementById("count")
+        .textContent = cart.length;
+
+    document.getElementById("total")
+        .textContent = "Total : " + total + " DH";
+
+}
+
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    updateCart();
+
+}
+
+function clearCart() {
+
+    cart = [];
+
+    updateCart();
+
+}
+
+function openCart() {
+
+    document.getElementById("cart")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+
+function showProducts() {
+
+    document.getElementById("products")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+
+function order() {
+
+    if (cart.length === 0) {
+
+        alert("Votre panier est vide !");
+
+    } else {
+
+        alert(
+            "Commande de démonstration : " +
+            cart.length + " produit(s)."
+        );
+
+    }
+
+}
+
+displayProducts();
+
+updateCart();
+
+</script>
+
+<section class="phone-section">
+
+    <h1>📱 PHONE VIVO</h1>
+    <p>Découvrez notre collection Vivo</p>
+
+    <div class="products">
+
+        <div class="card">
+            <img src="vivo-black.webp"
+                 class="phone-image"
+                 alt="Vivo Noir">
+            <h2>Vivo V70 Noir</h2>
+            <p>Design premium</p>
+            <p class="price">Prix sur demande</p>
+        </div>
+
+        <div class="card">
+            <img src="vivo-red.webp"
+                 class="phone-image"
+                 alt="Vivo Rouge">
+            <h2>Vivo V70 Rouge</h2>
+            <p>Design élégant</p>
+            <p class="price">Prix sur demande</p>
+        </div>
+
+        <div class="card">
+            <img src="vivo-grey.webp"
+                 class="phone-image"
+                 alt="Vivo Gris">
+            <h2>Vivo V70 Gris</h2>
+            <p>Design moderne</p>
+            <p class="price">Prix sur demande</p>
+        </div>
+
+    </div>
+</section>
+
+</body>
+<section class="phone-section">
+  <h1>📱 PHONE VIVO</h1>
+  <p>Découvrez notre collection Vivo</p>
+
+  <div class="phone-container">
+
+    <div class="phone-card">
+      <img src="vivo-black.jpg" alt="Vivo Noir">
+      <h2>Vivo V70 Noir</h2>
+      <p>Design premium</p>
+      <h3>Prix sur demande</h3>
+    </div>
+
+    <div class="phone-card">
+      <img src="vivo-red.jpg" alt="Vivo Rouge">
+      <h2>Vivo V70 Rouge</h2>
+      <p>Design élégant</p>
+      <h3>Prix sur demande</h3>
+    </div>
+
+    <div class="phone-card">
+      <img src="vivo-grey.jpg" alt="Vivo Gris">
+      <h2>Vivo V70 Gris</h2>
+      <p>Design moderne</p>
+      <h3>Prix sur demande</h3>
+    </div>
+
+  </div>
+</section>
+
+</html><h1 style="text-align:center">
+    📱 Nos Smartphones
+</h1>
+
+<section class="products">
+
+    <div class="card">
+
+        <img
+            src="vivo-black.webp"
+            class="phone-image"
+            alt="Vivo V70 Noir"
+        >
+
+        <h2>Vivo V70 Noir</h2>
+
+        <p>Design premium • ZEISS</p>
+
+        <button>Découvrir</button>
+
+    </div>
+
+    <div class="card">
+
+        <img
+            src="vivo-red.webp"
+            class="phone-image"
+            alt="Vivo V70 Rouge"
+        >
+
+        <h2>Vivo V70 Rouge</h2>
+
+        <p>Design élégant</p>
+
+        <button>Découvrir</button>
+
+    </div>
+
+    <div class="card">
+
+        <img
+            src="vivo-grey.webp"
+            class="phone-image"
+            alt="Vivo V70 Gris"
+        >
+
+        <h2>Vivo V70 Gris</h2>
+
+        <p>Design moderne</p>
+
+        <button>Découvrir</button>
+
+    </div>
+
+</section><link rel="stylesheet" href="style.css">
+<section class="hero">
+    <h1>📱 PHONE VIVO</h1>
+    <p>Découvrez notre collection Vivo</p>
+</section>
+
+<section class="products">
+
+    <div class="card">
+        <img src="vivo-black.webp"
+             class="phone-image"
+             alt="Vivo Noir">
+        <h2>Vivo V70 Noir</h2>
+        <p>Smartphone Vivo</p>
+        <p class="price">Prix sur demande</p>
+    </div>
+
+    <div class="card">
+        <img src="vivo-red.webp"
+             class="phone-image"
+             alt="Vivo Rouge">
+        <h2>Vivo V70 Rouge</h2>
+        <p>Smartphone Vivo</p>
+        <p class="price">Prix sur demande</p>
+    </div>
+
+    <div class="card">
+        <img src="vivo-grey.webp"
+             class="phone-image"
+             alt="Vivo Gris">
+        <h2>Vivo V70 Gris</h2>
+        <p>Smartphone Vivo</p>
+        <p class="price">Prix sur demande</p>
+    </div>
+
+</section>
+<section class="products"></section>
+<section class="products phone-section"></section>
